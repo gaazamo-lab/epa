@@ -18,7 +18,7 @@ const CONFIG = {
 
   // The attendance / registration form lives in a separate system.
   // Paste that form's link here and the buttons on the Register tab will use it.
-  attendanceUrl: '',
+  attendanceUrl: 'https://forms.gslaw.school/surveys/32',
 
   contact: {
     phone: '0242253139',

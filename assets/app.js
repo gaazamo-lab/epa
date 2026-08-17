@@ -2,20 +2,21 @@
    Renders the page from data.js and handles tab routing.
 
    Deep links (what the QR codes point at):
+     #register                    registration / attendance — also the tab
+                                  the page opens on
      #program                     opening programme
      #schedule                    full timetable
      #schedule/w1-wed             timetable, scrolled to that day
      #schedule/w1-wed-s2          timetable, scrolled to and highlighting
                                   Session II of that day
-     #register                    registration / attendance
      #about                       about the masterclass
    ------------------------------------------------------------------ */
 
 (function () {
   'use strict';
 
-  var TABS = ['program', 'schedule', 'register', 'about'];
-  var DEFAULT_TAB = 'program';
+  var TABS = ['register', 'program', 'schedule', 'about'];
+  var DEFAULT_TAB = 'register';
 
   var $ = function (sel) { return document.querySelector(sel); };
 

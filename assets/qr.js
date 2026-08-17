@@ -49,9 +49,9 @@
 
     /* Main tabs */
     html += '<h2>Main sections</h2><div class="grid">';
+    html += card('Register', 'Sign in / attendance', 'register');
     html += card('Programme', 'Opening line-up', 'program');
     html += card('Timetable', 'Full two-week schedule', 'schedule');
-    html += card('Register', 'Sign in / attendance', 'register');
     html += card('About', 'About the masterclass', 'about');
     html += '</div>';
 

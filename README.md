@@ -1,8 +1,9 @@
 # Masterclass event page — Ghana School of Law
 
 One page for the **Legal Enforcement & Trial Advocacy Masterclass (EPA Offences Edition)**, with
-four tabs: **Programme**, **Timetable**, **Register** and **About**. One link to share, one QR code
-to scan at the door.
+four tabs: **Register**, **Programme**, **Timetable** and **About**. One link to share, one QR code
+to scan at the door. The page opens on **Register**, so anyone scanning at the entrance lands
+straight on the sign-in.
 
 Plain HTML, CSS and JavaScript — no build step, no dependencies to install.
 
@@ -43,16 +44,16 @@ deploy. Framework preset: **Other**. Build command: *(leave empty)*. Output dire
 Either way you get a link such as `https://gsl-masterclass.vercel.app` — that is the link to share
 and to put behind the QR codes. You can rename it under *Project → Settings → Domains*.
 
-## Linking the registration form
+## The registration form
 
-Attendance is captured in a separate system. Open [assets/data.js](assets/data.js) and paste that
-form's address into `CONFIG.attendanceUrl`:
+Attendance is captured in a separate system. The Register tab's button opens it in a new tab:
 
 ```js
-attendanceUrl: 'https://forms.example.com/epa-masterclass',
+attendanceUrl: 'https://forms.gslaw.school/surveys/32',
 ```
 
-Until that is filled in, the Register tab shows a disabled button that says the link is coming soon.
+Change that line in [assets/data.js](assets/data.js) if the form moves. Leave it empty and the
+button turns into a disabled "coming soon" instead.
 
 ## QR codes
 
@@ -68,11 +69,11 @@ Each code carries the link plus the section, so scanning it opens the page alrea
 
 | Link                              | Opens                                              |
 | --------------------------------- | -------------------------------------------------- |
+| `.../` or `.../#register`         | Registration / attendance (the default tab)         |
 | `.../#program`                    | Opening programme                                   |
 | `.../#schedule`                   | Full timetable                                      |
 | `.../#schedule/w1-wed`            | Timetable, scrolled to Week One Wednesday           |
 | `.../#schedule/w2-fri-s3`         | Timetable, highlighting Week Two Friday, Session III |
-| `.../#register`                   | Registration / attendance                           |
 | `.../#about`                      | About the masterclass                               |
 
 Day codes are `w1`/`w2` + `mon`–`fri`; session codes add `-s1`, `-s2` or `-s3`.

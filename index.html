@@ -39,14 +39,39 @@
 
 <nav class="tabbar" aria-label="Sections">
   <div class="wrap tabbar-inner" role="tablist">
+    <button class="tab" role="tab" data-tab="register" id="tab-register" aria-controls="panel-register">Register</button>
     <button class="tab" role="tab" data-tab="program" id="tab-program" aria-controls="panel-program">Programme</button>
     <button class="tab" role="tab" data-tab="schedule" id="tab-schedule" aria-controls="panel-schedule">Timetable</button>
-    <button class="tab" role="tab" data-tab="register" id="tab-register" aria-controls="panel-register">Register</button>
     <button class="tab" role="tab" data-tab="about" id="tab-about" aria-controls="panel-about">About</button>
   </div>
 </nav>
 
 <main id="main" class="wrap">
+
+  <!-- ------------------------------ REGISTER ------------------------------- -->
+  <section class="panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" tabindex="-1">
+    <div class="panel-head">
+      <h2>Registration &amp; Attendance</h2>
+      <p class="lead">Please sign in on each day you attend. It takes under a minute.</p>
+    </div>
+
+    <div class="card cta-card">
+      <p class="cta-copy">Tap the button below to open the registration form and record your attendance.</p>
+      <a class="btn" id="attendance-link" href="#">Open registration form</a>
+      <p class="cta-note" id="attendance-note"></p>
+    </div>
+
+    <section class="card">
+      <h3>What you will be asked for</h3>
+      <p class="muted">Have these details ready before you start.</p>
+      <div class="fields" id="fields"></div>
+    </section>
+
+    <section class="card">
+      <h3>Need help?</h3>
+      <p class="muted">Speak to a member of the Ghana School of Law team at the registration desk, or call <a id="contact-phone" href="#"></a>.</p>
+    </section>
+  </section>
 
   <!-- ------------------------------ PROGRAMME ------------------------------ -->
   <section class="panel" id="panel-program" role="tabpanel" aria-labelledby="tab-program" tabindex="-1">
@@ -87,31 +112,6 @@
     <div id="schedule"></div>
 
     <p class="breaks" id="breaks"></p>
-  </section>
-
-  <!-- ------------------------------ REGISTER ------------------------------- -->
-  <section class="panel" id="panel-register" role="tabpanel" aria-labelledby="tab-register" tabindex="-1">
-    <div class="panel-head">
-      <h2>Registration &amp; Attendance</h2>
-      <p class="lead">Please sign in on each day you attend. It takes under a minute.</p>
-    </div>
-
-    <div class="card cta-card">
-      <p class="cta-copy">Tap the button below to open the registration form and record your attendance.</p>
-      <a class="btn" id="attendance-link" href="#">Open registration form</a>
-      <p class="cta-note" id="attendance-note"></p>
-    </div>
-
-    <section class="card">
-      <h3>What you will be asked for</h3>
-      <p class="muted">Have these details ready before you start.</p>
-      <div class="fields" id="fields"></div>
-    </section>
-
-    <section class="card">
-      <h3>Need help?</h3>
-      <p class="muted">Speak to a member of the Ghana School of Law team at the registration desk, or call <a id="contact-phone" href="#"></a>.</p>
-    </section>
   </section>
 
   <!-- -------------------------------- ABOUT -------------------------------- -->

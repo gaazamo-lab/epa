@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR codes — Masterclass event page</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --navy: #01143c;
+    --gold: #c8a24a;
+    --cream: #f6f6f8;
+    --line: #e6e6ea;
+    --ink-soft: #5a6478;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--navy);
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 22px 20px;
+    border-bottom: 3px solid var(--gold);
+  }
+  header h1 { font-family: "Poppins", sans-serif; font-size: 1.3rem; margin: 0; }
+  header p { margin: 6px 0 0; color: rgba(255,255,255,.7); font-size: .88rem; max-width: 70ch; }
+
+  .bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+    padding: 16px 20px; background: #fff; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .bar label { font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); display: block; margin-bottom: 4px; }
+  .bar input[type=text] {
+    font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 320px;
+  }
+  .bar .check { display: flex; align-items: center; gap: 7px; font-size: .9rem; padding-bottom: 9px; }
+  button {
+    font: inherit; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; font-size: .8rem;
+    padding: 10px 20px; border: 0; border-radius: 999px; background: var(--gold); color: var(--navy); cursor: pointer;
+  }
+
+  main { padding: 24px 20px 60px; }
+  h2 {
+    font-family: "Poppins", sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: .1em;
+    margin: 26px 0 12px; display: flex; align-items: center; gap: 12px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .qr {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+    text-align: center; break-inside: avoid;
+  }
+  .qr svg { width: 100%; height: auto; max-width: 170px; }
+  .qr .label { font-family: "Poppins", sans-serif; font-weight: 700; font-size: .95rem; margin-top: 10px; }
+  .qr .sub { font-size: .78rem; color: var(--ink-soft); }
+  .qr .url { font-size: .66rem; color: var(--ink-soft); word-break: break-all; margin-top: 6px; }
+  .qr .brand { font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 900; }
+
+  @media print {
+    .bar, header p { display: none; }
+    body { background: #fff; }
+    header { border-bottom-width: 2px; padding: 12px 0; }
+    main { padding: 0; }
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .qr { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>QR codes for the event page</h1>
+  <p>Set the address the codes should point to, then print this sheet. Each code opens the event page on the right tab — the day codes open the timetable scrolled to that day, so a code posted outside a room takes participants straight to that session.</p>
+</header>
+
+<div class="bar">
+  <div>
+    <label for="base">Page address</label>
+    <input id="base" type="text" spellcheck="false" placeholder="https://your-site.vercel.app/">
+  </div>
+  <label class="check"><input id="sessions" type="checkbox"> Include one code per session</label>
+  <button id="print" type="button">Print sheet</button>
+</div>
+
+<main id="out"></main>
+
+<script src="assets/qrcode.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/qr.js"></script>
+</body>
+</html>
